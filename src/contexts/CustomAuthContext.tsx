@@ -92,9 +92,13 @@ export const CustomAuthProvider: React.FC<{children: React.ReactNode}> = ({
           setUser(userInfo);
           setIsAuth(true);
           setError(null);
+          setLoading(false);
         } catch (err) {
           console.error('Failed to get user info:', err);
           setError(err instanceof Error ? err.message : 'Failed to get user');
+          setIsAuth(false);
+          setUser(null);
+          setLoading(false);
         }
       },
     );
@@ -104,6 +108,7 @@ export const CustomAuthProvider: React.FC<{children: React.ReactNode}> = ({
       setUser(null);
       setIsAuth(false);
       setError(null);
+      setLoading(false);
     });
 
     // Listen for errors
