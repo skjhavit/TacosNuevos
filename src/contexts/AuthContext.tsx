@@ -52,15 +52,27 @@ export const AuthProvider: React.FC<{children: React.ReactNode}> = ({
 
         // Check if user is already authenticated
         const authenticated = await isAuthenticated();
-        setIsAuth(authenticated);
 
         if (authenticated) {
-          const userInfo = await getUser();
-          setUser(userInfo);
+          try {
+            const userInfo = await getUser();
+            setUser(userInfo);
+            setIsAuth(true);
+          } catch (userErr) {
+            // If we can't get user info, treat as not authenticated
+            console.log('User not authenticated, clearing session');
+            setIsAuth(false);
+            setUser(null);
+          }
+        } else {
+          setIsAuth(false);
+          setUser(null);
         }
       } catch (err) {
         console.error('Failed to initialize Okta:', err);
         setError(err instanceof Error ? err.message : 'Failed to initialize');
+        setIsAuth(false);
+        setUser(null);
       } finally {
         setLoading(false);
       }
