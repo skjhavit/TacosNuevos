@@ -26,7 +26,9 @@ const LoginScreen = () => {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <Text style={styles.title}>Welcome to POCApp</Text>
+        <Text style={styles.tacoEmoji}>🌮</Text>
+        <Text style={styles.title}>Bienvenidos!</Text>
+        <Text style={styles.appName}>Tacos Nuevos</Text>
         <Text style={styles.subtitle}>
           Secure authentication powered by Okta
         </Text>
@@ -69,7 +71,7 @@ const LoginScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#FFF5E6',
   },
   content: {
     flex: 1,
@@ -77,11 +79,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 20,
   },
+  tacoEmoji: {
+    fontSize: 80,
+    marginBottom: 16,
+  },
   title: {
-    fontSize: 32,
+    fontSize: 36,
     fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 10,
+    color: '#D32F2F',
+    marginBottom: 4,
+  },
+  appName: {
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#FF6B35',
+    marginBottom: 12,
   },
   subtitle: {
     fontSize: 16,
@@ -90,7 +102,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   button: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#D32F2F',
     paddingHorizontal: 40,
     paddingVertical: 15,
     borderRadius: 8,
@@ -98,8 +110,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     shadowColor: '#000',
     shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
     elevation: 5,
   },
   buttonDisabled: {
