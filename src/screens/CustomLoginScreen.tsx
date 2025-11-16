@@ -70,6 +70,8 @@ const CustomLoginScreen = () => {
               autoCorrect={false}
               editable={!loading}
               returnKeyType="next"
+              textContentType="username"
+              autoComplete="username"
             />
           </View>
 
@@ -88,6 +90,8 @@ const CustomLoginScreen = () => {
                 editable={!loading}
                 returnKeyType="done"
                 onSubmitEditing={handleLogin}
+                textContentType="password"
+                autoComplete="password"
               />
               <TouchableOpacity
                 style={styles.showPasswordButton}
