@@ -45,7 +45,9 @@ const CustomLoginScreen = () => {
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled">
         <View style={styles.header}>
-          <Text style={styles.title}>Welcome Back</Text>
+          <Text style={styles.tacoEmoji}>🌮</Text>
+          <Text style={styles.title}>Bienvenidos!</Text>
+          <Text style={styles.appName}>Tacos Nuevos</Text>
           <Text style={styles.subtitle}>Sign in to continue</Text>
         </View>
 
@@ -131,7 +133,7 @@ const CustomLoginScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#FFF5E6',
   },
   scrollContent: {
     flexGrow: 1,
@@ -142,11 +144,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 40,
   },
+  tacoEmoji: {
+    fontSize: 80,
+    marginBottom: 16,
+  },
   title: {
-    fontSize: 32,
+    fontSize: 36,
     fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 8,
+    color: '#D32F2F',
+    marginBottom: 4,
+  },
+  appName: {
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#FF6B35',
+    marginBottom: 12,
   },
   subtitle: {
     fontSize: 16,
@@ -214,11 +226,16 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   loginButton: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#D32F2F',
     padding: 16,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 10,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 5,
   },
   loginButtonDisabled: {
     backgroundColor: '#ccc',
@@ -231,18 +248,20 @@ const styles = StyleSheet.create({
   infoContainer: {
     marginTop: 20,
     padding: 15,
-    backgroundColor: '#e3f2fd',
+    backgroundColor: '#FFE8D6',
     borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#FF6B35',
   },
   infoText: {
     fontSize: 13,
-    color: '#1976d2',
+    color: '#D32F2F',
     textAlign: 'center',
     fontWeight: '600',
   },
   infoSubtext: {
     fontSize: 12,
-    color: '#1976d2',
+    color: '#FF6B35',
     textAlign: 'center',
     marginTop: 4,
   },

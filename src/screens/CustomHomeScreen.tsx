@@ -45,9 +45,10 @@ const CustomHomeScreen = () => {
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>Welcome!</Text>
+        <Text style={styles.tacoEmoji}>🌮</Text>
+        <Text style={styles.title}>Tacos Nuevos</Text>
         <Text style={styles.subtitle}>
-          Authenticated via custom in-app login
+          ¡Bienvenido de nuevo!
         </Text>
       </View>
 
@@ -97,10 +98,10 @@ const CustomHomeScreen = () => {
 
       <View style={styles.footer}>
         <Text style={styles.footerText}>
-          Custom Authentication (No Browser Redirect)
+          🌮 Tacos Nuevos - Secure Authentication
         </Text>
         <Text style={styles.footerSubtext}>
-          Using Okta Authentication API
+          Powered by Okta
         </Text>
       </View>
     </ScrollView>
@@ -110,13 +111,13 @@ const CustomHomeScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#FFF5E6',
   },
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#FFF5E6',
   },
   loadingText: {
     marginTop: 10,
@@ -124,20 +125,26 @@ const styles = StyleSheet.create({
     color: '#666',
   },
   header: {
-    backgroundColor: '#007AFF',
+    backgroundColor: '#D32F2F',
     padding: 30,
     paddingTop: 60,
+    alignItems: 'center',
+  },
+  tacoEmoji: {
+    fontSize: 60,
+    marginBottom: 12,
   },
   title: {
-    fontSize: 32,
+    fontSize: 36,
     fontWeight: 'bold',
     color: '#fff',
     marginBottom: 5,
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 18,
     color: '#fff',
-    opacity: 0.9,
+    opacity: 0.95,
+    fontWeight: '500',
   },
   card: {
     backgroundColor: '#fff',
@@ -185,11 +192,16 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   logoutButton: {
-    backgroundColor: '#ff3b30',
+    backgroundColor: '#FF6B35',
     margin: 15,
     padding: 15,
     borderRadius: 8,
     alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.3,
+    shadowRadius: 4,
+    elevation: 5,
   },
   logoutButtonText: {
     color: '#fff',
